@@ -1,11 +1,13 @@
+Build upstream OpenWrt (main / snapshot) for CMCC RAX3000Q/QY using GitHub Actions
 
-Build Immortalwrt for CMCC RAX3000Q/QY using GitHub Actions
+Target: qualcommax/ipq50xx (mainline kernel)
 
-Kernel Version : 5.4-QSDK
+- Support IPv6
+- Wi-Fi enabled (upstream ships it disabled; patched in `diy-part2.sh` with the 256M ath11k memory profile)
+- No NSS offload (not available in upstream OpenWrt)
+- Not flashable over the old QSDK firmware with sysupgrade: install `factory.ubi` from U-Boot (`tftpboot <file>.ubi`, `flash rootfs`, `reset`) over UART. Back up all partitions (especially ART) first.
 
-- Support IPV6
-- Support Wi-Fi NSS
-- Support NAT NSS
+The last QSDK/ImmortalWrt 21.02 build setup is in git history at commit `afac17b`.
 
 Base from [P3TERX/Actions-OpenWrt](https://github.com/P3TERX/Actions-OpenWrt)
 
@@ -23,7 +25,7 @@ UBoot: [UBoot](https://github.com/hzyitc/openwrt-redmi-ax3000/issues/73#issuecom
 - [mxschmitt/action-tmate](https://github.com/mxschmitt/action-tmate)
 - [csexton/debugger-action](https://github.com/csexton/debugger-action)
 - [Cisco](https://www.cisco.com/)
-- [ImmortalWrt](https://github.com/kkstone/immortalwrt-ipq50xx)
+- [OpenWrt](https://github.com/openwrt/openwrt)
 
 ## License
 
