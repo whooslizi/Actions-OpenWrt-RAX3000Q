@@ -13,15 +13,8 @@ set -e
 
 sed -i "s/hostname='OpenWrt'/hostname='RAX3000Q'/" package/base-files/files/bin/config_generate
 
-# ---- Enable Wi-Fi on RAX3000Q ----
-# Upstream disables both radios: 256 MiB RAM is tight for ath11k.
-# Turn them on with the 256M firmware memory profile (mode 2), as coolsnowwolf/lede does.
-DTS=target/linux/qualcommax/dts/ipq5018-rax3000q.dts
-sed -i -e 's/status = "disabled";/status = "okay";/' \
-       -e 's/qcom,ath11k-fw-memory-mode = <1>;/qcom,ath11k-fw-memory-mode = <2>;/' "$DTS"
-# Fail loudly if upstream reshapes the file and the patch no longer applies
-! grep -q 'status = "disabled"' "$DTS"
-[ "$(grep -c 'fw-memory-mode = <2>' "$DTS")" = 2 ]
+# Wi-Fi DTS patch removed for testing: with radios enabled (fw-memory-mode 2) the
+# router hung at boot (solid red LED). Radios stay disabled as upstream ships them.
 
 # Board data (calibration) for both radios, not yet in upstream qca-wireless.
 # Pinned to a coolsnowwolf/lede commit and checked by sha256.
